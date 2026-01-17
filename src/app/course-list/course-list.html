@@ -1,0 +1,23 @@
+<p>course-list works!</p>
+<div>
+    <label>Enter Course Name: </label>
+    <input type="text" name="name" [(ngModel)]="coursename">
+</div>
+<div>
+    <button type="button" (click)="SaveData()" value="add course">Add Course</button>
+</div>
+
+<hr>
+@if(courselist.length==0){
+<div>
+    <h3>No courselist Available</h3>
+</div>
+}
+@else{
+<h3>Course List</h3>
+<ul>
+    @for(j of courselist;track j.courseid){
+        <li [style.backgroundColor]="j.bgcolor" (click)="changeColor(j.courseid)">{{j.coursename}}</li>
+    }
+</ul>
+}

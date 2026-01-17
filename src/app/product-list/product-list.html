@@ -1,0 +1,17 @@
+<p>product-list works!</p>
+<table border="=1">
+    <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Product Price</th>
+    </tr>
+
+    @for(product of products;track product.id){
+        <tr>
+            <td>{{product.id}}</td>
+            <td>{{product.name}}</td>
+            <td>{{product.price}}</td>
+            <td><button (click)="viewDetails(products)">View Details</button></td>
+        </tr>
+    }
+</table>
